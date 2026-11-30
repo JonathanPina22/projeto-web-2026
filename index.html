@@ -16,11 +16,11 @@
         class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row"
       >
         <!-- LOGO E NOME -->
-        <div class="flex items-center gap-2">
+        <a href="index.html" class="flex items-center gap-2">
           <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
 
-          <h1 class="text-2xl font-bold text-red-600">BasketHub</h1>
-        </div>
+          <span class="text-2xl font-bold text-red-600"> BasketHub </span>
+        </a>
 
         <!-- MENU DE NAVEGAÇÃO -->
         <nav
@@ -29,16 +29,12 @@
           <a href="index.html" class="hover:text-red-600"> Início </a>
 
           <a href="jogos.html" class="hover:text-red-600"> Jogos </a>
-
-          <a href="index.html#classificacao" class="hover:text-red-600">
+          <a href="classificacao.html" class="hover:text-red-600">
             Classificação
           </a>
 
           <a href="equipa.html" class="hover:text-red-600"> Equipa </a>
-
-          <a href="index.html#noticias" class="hover:text-red-600">
-            Notícias
-          </a>
+          <a href="noticias.html" class="hover:text-red-600">Notícias</a>
         </nav>
       </div>
     </header>
@@ -68,12 +64,11 @@
       </section>
       <section id="jogos" class="mt-10">
         <div class="mb-6 flex items-center justify-between">
-          <h2 class="text-2xl font-bold">
-            <span class="text-red-600">▪</span>
-            Jogos em destaque
-          </h2>
+          <h2 class="text-2xl font-bold">Jogos em destaque</h2>
 
-          <a href="#" class="text-red-600"> Ver todos os jogos → </a>
+          <a href="jogos.html" class="text-red-600 hover:text-white">
+            Ver todos os jogos →
+          </a>
         </div>
         <!-- Uma coluna no telemóvel, duas em ecrãs médios e quatro em ecrãs grandes. -->
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -112,10 +107,7 @@
       </section>
       <!-- CLASSIFICAÇÃO: tabela com posição, equipa, jogos, vitórias, derrotas e pontos. -->
       <section id="classificacao" class="mt-10">
-        <h2 class="mb-6 text-2xl font-bold">
-          <span class="text-red-600">▪</span>
-          Classificação da Proliga
-        </h2>
+        <h2 class="mb-6 text-2xl font-bold">Classificação da Proliga</h2>
         <!-- Permite deslocar horizontalmente a tabela em ecrãs estreitos, sem partir as colunas. -->
         <div
           class="w-full overflow-x-auto rounded-lg border border-gray-700 bg-gray-900"
@@ -199,12 +191,11 @@
       <!-- NOTÍCIAS: apresenta os destaques informativos em cartões. -->
       <section id="noticias" class="mt-10">
         <div class="mb-6 flex items-center justify-between">
-          <h2 class="text-2xl font-bold">
-            <span class="text-red-600">▪</span>
-            Últimas notícias
-          </h2>
+          <h2 class="text-2xl font-bold">Últimas notícias</h2>
 
-          <a href="#" class="text-red-600"> Ver todas as notícias → </a>
+          <a href="noticias.html" class="text-red-600 hover:text-white">
+            Ver todas as notícias →
+          </a>
         </div>
         <!-- Os cartões ficam empilhados em telemóveis e lado a lado em ecrãs médios. -->
         <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -253,10 +244,7 @@
       </section>
       <!-- JOGADOR EM DESTAQUE: área reservada à apresentação de um jogador da equipa. -->
       <section class="mt-10 mb-10">
-        <h2 class="mb-6 text-2xl font-bold">
-          <span class="text-red-600">▪</span>
-          Jogador em destaque
-        </h2>
+        <h2 class="mb-6 text-2xl font-bold">Jogador em destaque</h2>
 
         <!-- Cartão do jogador em destaque -->
         <div class="rounded-lg border border-gray-700 bg-gray-900 p-6">

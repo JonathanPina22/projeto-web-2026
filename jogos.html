@@ -15,22 +15,23 @@
       <div
         class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row"
       >
-        <div class="flex items-center gap-2">
+        <!-- LOGO E NOME -->
+        <a href="index.html" class="flex items-center gap-2">
           <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
 
-          <h1 class="text-2xl font-bold text-red-600">BasketHub</h1>
-        </div>
+          <span class="text-2xl font-bold text-red-600"> BasketHub </span>
+        </a>
 
         <nav
           class="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm sm:text-base"
         >
           <a href="index.html" class="hover:text-red-600">Início</a>
           <a href="jogos.html" class="text-red-600">Jogos</a>
-          <a href="index.html#classificacao" class="hover:text-red-600"
-            >Classificação</a
-          >
+          <a href="classificacao.html" class="hover:text-red-600">
+            Classificação
+          </a>
           <a href="equipa.html" class="hover:text-red-600">Equipa</a>
-          <a href="index.html#noticias" class="hover:text-red-600">Notícias</a>
+          <a href="noticias.html" class="hover:text-red-600">Notícias</a>
         </nav>
       </div>
     </header>
@@ -55,10 +56,7 @@
       <!-- PRÓXIMOS JOGOS: cada encontro é apresentado num cartão independente. -->
       <section class="mb-12">
         <div class="mb-6">
-          <h2 class="text-2xl font-bold">
-            <span class="text-red-600">▪</span>
-            Próximos jogos
-          </h2>
+          <h2 class="text-2xl font-bold">Próximos jogos</h2>
 
           <p class="mt-2 text-sm text-gray-400">
             Calendário de encontros da competição.
@@ -120,10 +118,7 @@
       <!-- RESULTADOS ANTERIORES: tabela com data, jogo, resultado e estado. -->
       <section class="mb-12">
         <div class="mb-6">
-          <h2 class="text-2xl font-bold">
-            <span class="text-red-600">▪</span>
-            Resultados anteriores
-          </h2>
+          <h2 class="text-2xl font-bold">Resultados anteriores</h2>
 
           <p class="mt-2 text-sm text-gray-400">
             Histórico de resultados da Académica.
@@ -173,175 +168,6 @@
                 <td class="p-4">Académica Efapel vs Basket Queluz</td>
                 <td class="p-4 text-center font-bold">69 - 74</td>
                 <td class="p-4 text-center text-red-500">Derrota</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- CLASSIFICAÇÃO: resumo da posição das equipas na competição. -->
-      <section class="mb-10">
-        <h2 class="mb-6 text-2xl font-bold">
-          <span class="text-red-600">▪</span>
-          Classificação da Proliga
-        </h2>
-
-        <div class="overflow-x-auto rounded-lg border border-gray-700">
-          <table class="w-full min-w-[600px] text-left">
-            <thead class="bg-gray-900 text-red-600">
-              <tr>
-                <th class="p-3">Pos.</th>
-                <th class="p-3">Equipa</th>
-                <th class="p-3">J</th>
-                <th class="p-3">V</th>
-                <th class="p-3">D</th>
-                <th class="p-3">Pts</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr class="border-t border-gray-700">
-                <td class="p-3">1</td>
-                <td class="p-3 font-bold">Sangalhos DC</td>
-                <td class="p-3">6</td>
-                <td class="p-3">5</td>
-                <td class="p-3">1</td>
-                <td class="p-3">11</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">2</td>
-                <td class="p-3">Clube dos Galitos</td>
-                <td class="p-3">6</td>
-                <td class="p-3">5</td>
-                <td class="p-3">1</td>
-                <td class="p-3">11</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">3</td>
-                <td class="p-3">SC Lusitânia</td>
-                <td class="p-3">6</td>
-                <td class="p-3">4</td>
-                <td class="p-3">2</td>
-                <td class="p-3">10</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">4</td>
-                <td class="p-3">Sampaense Basket</td>
-                <td class="p-3">6</td>
-                <td class="p-3">4</td>
-                <td class="p-3">2</td>
-                <td class="p-3">10</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">5</td>
-                <td class="p-3">ABC Santo André</td>
-                <td class="p-3">6</td>
-                <td class="p-3">4</td>
-                <td class="p-3">2</td>
-                <td class="p-3">10</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">6</td>
-                <td class="p-3">Galitos FC</td>
-                <td class="p-3">6</td>
-                <td class="p-3">4</td>
-                <td class="p-3">2</td>
-                <td class="p-3">10</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">7</td>
-                <td class="p-3">Illiabum Clube</td>
-                <td class="p-3">6</td>
-                <td class="p-3">3</td>
-                <td class="p-3">3</td>
-                <td class="p-3">9</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">8</td>
-                <td class="p-3">CB Queluz</td>
-                <td class="p-3">6</td>
-                <td class="p-3">3</td>
-                <td class="p-3">3</td>
-                <td class="p-3">9</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">9</td>
-                <td class="p-3">AD Galomar</td>
-                <td class="p-3">5</td>
-                <td class="p-3">3</td>
-                <td class="p-3">2</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">10</td>
-                <td class="p-3">Maia Basket</td>
-                <td class="p-3">5</td>
-                <td class="p-3">3</td>
-                <td class="p-3">2</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">11</td>
-                <td class="p-3">Vasco da Gama</td>
-                <td class="p-3">6</td>
-                <td class="p-3">2</td>
-                <td class="p-3">4</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">12</td>
-                <td class="p-3">Ginásio Olhanense</td>
-                <td class="p-3">6</td>
-                <td class="p-3">2</td>
-                <td class="p-3">4</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">13</td>
-                <td class="p-3">BC Barcelos</td>
-                <td class="p-3">6</td>
-                <td class="p-3">2</td>
-                <td class="p-3">4</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">14</td>
-                <td class="p-3">Barreirense</td>
-                <td class="p-3">6</td>
-                <td class="p-3">2</td>
-                <td class="p-3">4</td>
-                <td class="p-3">8</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">15</td>
-                <td class="p-3">Benfica B</td>
-                <td class="p-3">6</td>
-                <td class="p-3">1</td>
-                <td class="p-3">5</td>
-                <td class="p-3">7</td>
-              </tr>
-
-              <tr class="border-t border-gray-700">
-                <td class="p-3">16</td>
-                <td class="p-3">Académica Efapel</td>
-                <td class="p-3">6</td>
-                <td class="p-3">0</td>
-                <td class="p-3">6</td>
-                <td class="p-3">6</td>
               </tr>
             </tbody>
           </table>
