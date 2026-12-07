@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BasketHub | Jogos</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="js/jogos.js" defer></script>
   </head>
 
   <!-- CORPO DA PÁGINA: fundo preto e texto branco como base visual do site. -->
@@ -63,56 +64,10 @@
           </p>
         </div>
         <!-- Grelha responsiva: uma coluna em telemóvel, duas em tablet e três em ecrãs grandes. -->
-        <!-- Grelha responsiva: uma coluna em telemóvel, duas em tablet e três em ecrãs grandes. -->
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <!-- Primeiro próximo jogo -->
-          <article class="rounded-lg border border-gray-700 bg-gray-900 p-5">
-            <p class="mb-4 text-sm font-bold text-red-600">PROLIGA</p>
-
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="font-bold">Académica Efapel</h3>
-              <span class="text-gray-500">VS</span>
-              <h3 class="font-bold">Basquete Barcelos</h3>
-            </div>
-
-            <div class="mt-5 border-t border-gray-700 pt-4">
-              <p class="text-sm text-gray-400">Data: 14/11/2026</p>
-              <p class="mt-1 text-sm text-gray-400">Hora: 18:00</p>
-            </div>
-          </article>
-
-          <!-- Segundo próximo jogo -->
-          <article class="rounded-lg border border-gray-700 bg-gray-900 p-5">
-            <p class="mb-4 text-sm font-bold text-red-600">PROLIGA</p>
-
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="font-bold">Ginásio Patês Manná</h3>
-              <span class="text-gray-500">VS</span>
-              <h3 class="font-bold">Académica Efapel</h3>
-            </div>
-
-            <div class="mt-5 border-t border-gray-700 pt-4">
-              <p class="text-sm text-gray-400">Data: 21/11/2026</p>
-              <p class="mt-1 text-sm text-gray-400">Hora: 16:30</p>
-            </div>
-          </article>
-
-          <!-- Terceiro próximo jogo -->
-          <article class="rounded-lg border border-gray-700 bg-gray-900 p-5">
-            <p class="mb-4 text-sm font-bold text-red-600">PROLIGA</p>
-
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="font-bold">Académica Efapel</h3>
-              <span class="text-gray-500">VS</span>
-              <h3 class="font-bold">AD Galomar</h3>
-            </div>
-
-            <div class="mt-5 border-t border-gray-700 pt-4">
-              <p class="text-sm text-gray-400">Data: 29/11/2026</p>
-              <p class="mt-1 text-sm text-gray-400">Hora: 14:30</p>
-            </div>
-          </article>
-        </div>
+        <div
+          id="proximos-jogos"
+          class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
+        ></div>
       </section>
 
       <!-- RESULTADOS ANTERIORES: tabela com data, jogo, resultado e estado. -->
@@ -137,39 +92,7 @@
               </tr>
             </thead>
 
-            <tbody>
-              <!-- Resultado do jogo de 7 de novembro -->
-              <tr class="border-t border-gray-700">
-                <td class="p-4 text-gray-400">07/11/2026</td>
-                <td class="p-4">Galitos Aveiro vs Académica Efapel</td>
-                <td class="p-4 text-center font-bold">98 - 80</td>
-                <td class="p-4 text-center text-red-500">Derrota</td>
-              </tr>
-
-              <!-- Resultado do jogo de 30 de outubro -->
-              <tr class="border-t border-gray-700">
-                <td class="p-4 text-gray-400">30/10/2026</td>
-                <td class="p-4">Sampaense vs Académica Efapel</td>
-                <td class="p-4 text-center font-bold">105 - 99</td>
-                <td class="p-4 text-center text-red-500">Derrota</td>
-              </tr>
-
-              <!-- Resultado do jogo de 24 de outubro -->
-              <tr class="border-t border-gray-700">
-                <td class="p-4 text-gray-400">24/10/2026</td>
-                <td class="p-4">Galitos Barreiro vs Académica Efapel</td>
-                <td class="p-4 text-center font-bold">88 - 80</td>
-                <td class="p-4 text-center text-red-500">Derrota</td>
-              </tr>
-
-              <!-- Resultado do jogo de 17 de outubro -->
-              <tr class="border-t border-gray-700">
-                <td class="p-4 text-gray-400">17/10/2026</td>
-                <td class="p-4">Académica Efapel vs Basket Queluz</td>
-                <td class="p-4 text-center font-bold">69 - 74</td>
-                <td class="p-4 text-center text-red-500">Derrota</td>
-              </tr>
-            </tbody>
+            <tbody id="resultados-academica"></tbody>
           </table>
         </div>
       </section>

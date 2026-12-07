@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estatísticas do Jogador | BasketHub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="js/jogador.js" defer></script>
+  </head>
+
+  <body class="bg-black text-white">
+    <!-- CABEÇALHO: logótipo e menu de navegação -->
+    <header class="bg-gray-900 p-4">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row"
+      >
+        <!-- LOGÓTIPO -->
+        <a href="index.html" class="flex items-center gap-2">
+          <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
+
+          <span class="text-2xl font-bold text-red-600"> BasketHub </span>
+        </a>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav
+          class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm sm:text-base"
+        >
+          <a href="index.html" class="hover:text-red-600">Início</a>
+          <a href="jogos.html" class="hover:text-red-600">Jogos</a>
+          <a href="classificacao.html" class="hover:text-red-600"
+            >Classificação</a
+          >
+          <a href="equipa.html" class="hover:text-red-600">Equipa</a>
+          <a href="noticias.html" class="hover:text-red-600">Notícias</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <!-- CAMINHO DE NAVEGAÇÃO -->
+      <div class="mb-6">
+        <a href="equipa.html" class="text-gray-400 hover:text-red-600">
+          ← Voltar à equipa
+        </a>
+      </div>
+
+      <!-- CARTÃO PRINCIPAL DO JOGADOR -->
+      <section
+        class="rounded-xl border border-gray-700 bg-gray-900 p-5 sm:p-8 md:p-10"
+      >
+        <div
+          class="mb-8 flex flex-col items-center gap-6 sm:flex-row sm:items-start"
+        >
+          <!-- FOTOGRAFIA DO JOGADOR -->
+          <img
+            id="imagem-jogador"
+            src=""
+            alt="Fotografia do jogador"
+            class="h-64 w-64 rounded-lg bg-gray-800 object-contain"
+          />
+
+          <!-- INFORMAÇÃO DO JOGADOR -->
+          <div>
+            <p class="mb-3 font-bold text-red-600">ACADÉMICA EFAPEL</p>
+
+            <h2 id="nome-jogador" class="mb-2 text-3xl font-bold sm:text-4xl">
+              Nome do jogador
+            </h2>
+
+            <p id="numero-jogador" class="mb-2 text-red-600">Camisola n.º</p>
+
+            <p id="posicao-jogador" class="mb-4 text-gray-400">Posição</p>
+
+            <p class="text-gray-400">
+              Estatísticas individuais da época 2026/2027
+            </p>
+          </div>
+        </div>
+
+        <!-- ESTATÍSTICAS -->
+        <h3 class="mb-6 text-2xl font-bold">Estatísticas da época</h3>
+
+        <div
+          id="estatisticas-jogador"
+          class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        ></div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="border-t border-gray-700 bg-gray-900 p-6">
+      <div class="flex flex-col items-center justify-between gap-4 md:flex-row">
+        <h2 class="text-xl font-bold text-red-600">BasketHub</h2>
+      </div>
+
+      <p class="mt-6 text-center text-sm text-gray-500">2026 BasketHub</p>
+    </footer>
+  </body>
+</html>
