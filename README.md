@@ -5,11 +5,10 @@
 #2022140169 Simão Lourenço 
 #**Tecnologias utilizadas**
 #HTML5
-#Tailwind CSS v4
+#Tailwind CSS
 #JavaScript
 #PHP
 #JSON
-#Git e GitHub
 #Requisitos 
 #**Para executar o projeto, é necessário ter:**
 #PHP instalado no computador.
