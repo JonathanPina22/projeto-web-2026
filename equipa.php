@@ -5,6 +5,7 @@ $jogadores = $stmt->fetchAll();
 //print_r($jogadores)
 //echo count($jogadores);
 ?>
+
 <!doctype html>
 <html lang="pt">
 
@@ -15,120 +16,167 @@ $jogadores = $stmt->fetchAll();
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<!-- CORPO DA PÁGINA: fundo preto e texto branco como base visual do site. -->
+<body class="min-h-screen bg-[#0b0f14] text-white antialiased">
 
-<body class="bg-black text-white">
-  <!-- CABEÇALHO: contém o logótipo e o menu de navegação. -->
-  <header class="bg-gray-900 p-4">
-    <!-- Container centralizado; passa de coluna para linha em ecrãs médios (md). -->
-    <div
-      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
-      <div class="flex items-center gap-2">
-        <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
+  <!-- CABEÇALHO -->
+  <?php
+  $paginaAtiva = 'equipa';
+  include __DIR__ . '/includes/cabecalho.php';
+  ?>
 
-        <a href="index.php" class="text-2xl font-bold text-red-600">
-          BasketHub
-        </a>
-      </div>
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
 
-      <nav
-        class="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm sm:text-base">
-        <a href="index.php" class="hover:text-red-600">Início</a>
-        <a href="jogos.php" class="hover:text-red-600">Jogos</a>
-        <a href="classificacao.php" class="hover:text-red-600">
-          Classificação
-        </a>
-        <a href="equipa.php" class="text-red-600">Equipa</a>
-        <a href="noticias.php" class="hover:text-red-600">Notícias</a>
-      </nav>
-    </div>
-  </header>
+    <!-- APRESENTAÇÃO DA EQUIPA -->
+    <section class="mb-12 rounded-2xl border border-[#252a32] bg-[#151a21] p-6 sm:p-10">
 
-  <!-- CONTEÚDO PRINCIPAL: define a largura máxima e o espaçamento da página. -->
-  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-    <!-- APRESENTAÇÃO DA EQUIPA: identifica o clube, a cidade e a competição. -->
-    <section
-      class="mb-10 rounded-xl border border-gray-700 bg-gray-900 p-6 sm:p-10">
-      <p class="mb-3 font-bold text-red-600">PROLIGA BETCLIC</p>
+      <p class="mb-4 text-sm font-bold tracking-widest text-[#e50920]">
+        PROLIGA BETCLIC
+      </p>
 
-      <h2 class="mb-4 text-3xl font-bold sm:text-4xl">
-        Académica Efapel de Coimbra
-      </h2>
+      <h1 class="mb-5 text-3xl font-extrabold sm:text-4xl md:text-5xl">
+        Académica Efapel
+        <span class="text-[#e50920]">de Coimbra</span>
+      </h1>
 
-      <p class="max-w-3xl leading-relaxed text-gray-400">
+      <p class="max-w-3xl leading-relaxed text-gray-300">
         A Académica representa a cidade de Coimbra no basquetebol português.
         Nesta página podes acompanhar a equipa, conhecer os seus jogadores e
         consultar as respetivas estatísticas.
       </p>
 
+      <!-- INFORMAÇÕES DO CLUBE -->
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div class="rounded-lg border border-gray-700 p-4">
+
+        <div class="rounded-xl border border-[#252a32] bg-[#0b0f14] p-4">
           <p class="text-sm text-gray-400">Clube</p>
-          <p class="mt-2 font-bold">Académica</p>
+          <p class="mt-2 font-bold text-white">Académica</p>
         </div>
 
-        <div class="rounded-lg border border-gray-700 p-4">
+        <div class="rounded-xl border border-[#252a32] bg-[#0b0f14] p-4">
           <p class="text-sm text-gray-400">Cidade</p>
-          <p class="mt-2 font-bold">Coimbra</p>
+          <p class="mt-2 font-bold text-white">Coimbra</p>
         </div>
 
-        <div class="rounded-lg border border-gray-700 p-4">
+        <div class="rounded-xl border border-[#252a32] bg-[#0b0f14] p-4">
           <p class="text-sm text-gray-400">Competição</p>
-          <p class="mt-2 font-bold">Proliga</p>
+          <p class="mt-2 font-bold text-white">Proliga</p>
         </div>
+
       </div>
     </section>
 
-    <!-- PLANTEL: cartões individuais ordenados pelo número da camisola. -->
-    <section class="mb-12">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold">Plantel da Académica</h2>
+
+    <!-- PLANTEL -->
+    <section class="mb-14">
+
+      <div class="mb-8">
+
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Plantel da Académica
+        </h2>
 
         <p class="mt-2 text-sm text-gray-400">
           Conhece os jogadores que representam a equipa na temporada
           2026/2027.
         </p>
+
       </div>
 
-      <!-- Grelha responsiva: uma coluna em telemóvel, duas em tablet e três em ecrãs grandes. -->
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- GRELHA RESPONSIVA DOS JOGADORES -->
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
         <?php foreach ($jogadores as $jogador): ?>
-          <article class="rounded-lg border border-gray-700 bg-gray-900 p-5">
-            <div class="mb-4 overflow-hidden rounded-lg bg-gray-800">
+
+          <!-- CARTÃO DO JOGADOR -->
+          <article class="overflow-hidden rounded-xl border border-[#252a32] bg-[#151a21] transition hover:border-[#e50920]">
+
+            <!-- FOTOGRAFIA -->
+            <div class="flex h-72 items-center justify-center overflow-hidden bg-[#0b0f14] p-4">
+
               <img
                 src="<?= $jogador['imagem'] ?>"
                 alt="nome do jogador = <?= $jogador['nome'] ?>"
-                class="h-64 w-full object-contain" />
+                loading="lazy"
+                class="h-full w-full object-contain" />
+
             </div>
 
-            <h3 class="text-lg font-bold"><?= $jogador['nome'] ?></h3>
-            <p class="mt-1 text-sm text-red-600">Camisola n.º <?= $jogador['numero'] ?></p>
-            <p class="mt-3 text-sm text-gray-400"><?= $jogador['posicao'] ?></p>
-            <a
-              href="jogador.php?id=<?= $jogador['id'] ?>"
-              target="_blank"
-              class="mt-4 inline-block font-bold text-red-600 hover:text-white">
-              Ver estatísticas do jogador →
-            </a>
+
+            <!-- INFORMAÇÕES DO JOGADOR -->
+            <div class="p-5">
+
+              <div class="mb-3 flex items-center justify-between gap-3">
+
+                <p class="text-xs font-bold tracking-wider text-[#e50920]">
+                  ACADÉMICA EFAPEL
+                </p>
+
+                <span class="rounded-full bg-[#e50920]/15 px-3 py-1 text-sm font-bold text-red-400">
+                  #<?= $jogador['numero'] ?>
+                </span>
+
+              </div>
+
+              <h3 class="text-xl font-bold text-white">
+                <?= $jogador['nome'] ?>
+              </h3>
+
+              <p class="mt-2 text-sm text-gray-400">
+                <?= $jogador['posicao'] ?>
+              </p>
+
+              <a
+                href="jogador.php?id=<?= $jogador['id'] ?>"
+                class="mt-5 inline-block font-bold text-[#e50920] transition hover:text-white">
+                Ver estatísticas do jogador →
+              </a>
+
+            </div>
+
           </article>
+
         <?php endforeach ?>
 
+        <?php if (empty($jogadores)): ?>
+
+          <p class="rounded-xl border border-[#252a32] bg-[#151a21] p-5 text-gray-400">
+            Não existem jogadores registados na base de dados.
+          </p>
+
+        <?php endif ?>
+
       </div>
+
     </section>
+
   </main>
 
-  <!-- RODAPÉ: apresenta a identificação do website e a temática. -->
-  <footer class="border-t border-gray-700 bg-gray-900 p-6">
-    <div
-      class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
-      <h2 class="text-xl font-bold text-red-600">BasketHub</h2>
 
-      <p class="text-sm text-gray-500">Basquetebol português</p>
+  <!-- RODAPÉ -->
+  <footer class="border-t border-[#252a32] bg-[#0b0f14]">
+
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:px-6 md:flex-row">
+
+      <h2 class="text-xl font-extrabold text-[#e50920]">
+        BasketHub
+      </h2>
+
+      <p class="text-center text-sm text-gray-500">
+        Acompanha a Académica Efapel na Proliga.
+      </p>
+
     </div>
 
-    <p class="mt-6 text-center text-sm text-gray-500">2026 BasketHub</p>
+    <div class="border-t border-[#252a32] px-4 py-4">
+      <p class="text-center text-sm text-gray-500">
+        © 2026 BasketHub. Todos os direitos reservados.
+      </p>
+    </div>
+
   </footer>
+
 </body>
 
 </html>

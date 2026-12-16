@@ -38,75 +38,80 @@ function formatarData($data)
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notícias | BasketHub</title>
+  <title>BasketHub | Notícias</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="min-h-screen bg-black text-white">
-  <!-- Cabeçalho -->
-  <header class="border-b border-gray-800 bg-[#111827] p-4">
-    <div class="mx-auto flex max-w-7xl items-center justify-between">
-      <!-- LOGO E NOME -->
-      <a href="index.php" class="flex items-center gap-2">
-        <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
+<body class="min-h-screen bg-[#0b0f14] text-white antialiased">
 
-        <span class="text-2xl font-bold text-red-600"> BasketHub </span>
-      </a>
+  <?php
+  $paginaAtiva = 'noticias';
+  include __DIR__ . '/includes/cabecalho.php';
+  ?>
 
-      <nav class="flex flex-wrap gap-4 text-sm">
-        <a href="index.php" class="hover:text-red-600">Início</a>
-        <a href="jogos.php" class="hover:text-red-600">Jogos</a>
-        <a href="classificacao.php" class="hover:text-red-600">Classificação</a>
-        <a href="equipa.php" class="hover:text-red-600">Equipa</a>
-        <a href="noticias.php" class="text-red-600">Notícias</a>
-      </nav>
-    </div>
-  </header>
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
 
-  <!-- Conteúdo principal -->
-  <main class="mx-auto max-w-7xl px-4 py-10">
-    <!-- Título da página -->
-    <section class="mb-10">
-      <p
-        class="mb-2 text-sm font-bold uppercase tracking-widest text-red-600">
+    <!-- INTRODUÇÃO DA PÁGINA -->
+    <section class="mb-10 rounded-xl border border-[#252a32] bg-[#151a21] p-6 sm:p-8">
+
+      <p class="mb-3 text-sm font-bold uppercase tracking-widest text-[#e50920]">
         BasketHub | Atualidade
       </p>
 
-      <h2 class="mb-3 text-4xl font-bold">Últimas Notícias</h2>
+      <h1 class="text-3xl font-bold sm:text-4xl">
+        Últimas Notícias
+      </h1>
 
-      <p class="max-w-2xl text-gray-400">
-        Fica a par das últimas novidades da ProLiga Betclic e da Académica
-        Efapel.
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-gray-400 sm:text-base">
+        Fica a par das últimas novidades da Proliga Betclic
+        e da Académica Efapel.
       </p>
+
     </section>
 
-    <!-- Notícia principal -->
-    <section class="mb-10">
+    <!-- NOTÍCIA PRINCIPAL -->
+    <section class="mb-12">
 
-      <article class="rounded-xl border border-gray-800 bg-[#111827] p-6 sm:p-8">
+      <div class="mb-6">
+        <p class="mb-2 text-sm font-bold uppercase tracking-widest text-[#e50920]">
+          Em destaque
+        </p>
+
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Notícia principal
+        </h2>
+      </div>
+
+      <article class="rounded-xl border border-[#252a32] bg-[#151a21] p-6 transition hover:border-[#e50920] sm:p-8">
 
         <?php if ($noticiaDestaque): ?>
 
-          <p class="mb-3 text-sm font-bold uppercase text-red-600">
+          <p class="mb-4 inline-block rounded-full bg-[#e50920]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e50920]">
             <?= htmlspecialchars($noticiaDestaque['categoria']) ?>
           </p>
 
-          <h3 class="mb-4 text-2xl font-bold sm:text-3xl">
+          <h3 class="mb-4 text-2xl font-bold leading-tight sm:text-3xl">
             <?= htmlspecialchars($noticiaDestaque['titulo']) ?>
           </h3>
 
-          <p class="mb-5 leading-relaxed text-gray-400">
+          <p class="max-w-4xl text-sm leading-relaxed text-gray-400 sm:text-base">
             <?= htmlspecialchars($noticiaDestaque['resumo']) ?>
           </p>
 
-          <p class="text-sm text-gray-500">
-            <?= formatarData($noticiaDestaque['data_publicacao']) ?>
-          </p>
+          <div class="mt-6 border-t border-[#252a32] pt-4">
+            <p class="text-sm text-gray-500">
+              Publicado em
+              <?= formatarData($noticiaDestaque['data_publicacao']) ?>
+            </p>
+          </div>
 
         <?php else: ?>
 
-          <p class="text-gray-400">Não existem notícias em destaque.</p>
+          <p class="text-gray-400">
+            Não existem notícias em destaque.
+          </p>
 
         <?php endif; ?>
 
@@ -114,47 +119,90 @@ function formatarData($data)
 
     </section>
 
-    <!-- Notícias secundárias -->
+    <!-- NOTÍCIAS SECUNDÁRIAS -->
     <section>
-      <h2 class="mb-6 text-2xl font-bold">Mais Notícias</h2>
 
+      <div class="mb-6">
+        <p class="mb-2 text-sm font-bold uppercase tracking-widest text-[#e50920]">
+          Atualidade
+        </p>
+
+        <h2 class="text-2xl font-bold sm:text-3xl">
+          Mais Notícias
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-400">
+          Descobre as restantes notícias da competição.
+        </p>
+      </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
 
         <?php foreach ($noticias as $noticia): ?>
 
-          <article class="rounded-xl border border-gray-700 bg-[#0b0f14] p-5">
+          <article class="flex flex-col rounded-xl border border-[#252a32] bg-[#151a21] p-5 transition hover:-translate-y-1 hover:border-[#e50920]">
 
-            <p class="mb-3 text-sm font-bold text-red-600">
-              <?= htmlspecialchars($noticia['categoria']) ?>
+            <p class="mb-4">
+              <span class="rounded-full bg-[#e50920]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#e50920]">
+                <?= htmlspecialchars($noticia['categoria']) ?>
+              </span>
             </p>
 
-            <h3 class="mb-3 text-xl font-bold">
+            <h3 class="mb-3 text-xl font-bold leading-snug">
               <?= htmlspecialchars($noticia['titulo']) ?>
             </h3>
 
-            <p class="mb-4 text-sm leading-relaxed text-gray-400">
+            <p class="flex-1 text-sm leading-relaxed text-gray-400">
               <?= htmlspecialchars($noticia['resumo']) ?>
             </p>
 
-            <p class="text-xs text-gray-500">
-              <?= formatarData($noticia['data_publicacao']) ?>
-            </p>
+            <div class="mt-5 border-t border-[#252a32] pt-4">
+              <p class="text-xs text-gray-500">
+                <?= formatarData($noticia['data_publicacao']) ?>
+              </p>
+            </div>
 
           </article>
 
         <?php endforeach; ?>
 
+        <?php if (empty($noticias)): ?>
+
+          <div class="rounded-xl border border-[#252a32] bg-[#151a21] p-6 md:col-span-2 lg:col-span-3">
+            <p class="text-center text-gray-400">
+              Ainda não existem outras notícias disponíveis.
+            </p>
+          </div>
+
+        <?php endif; ?>
+
       </div>
 
     </section>
+
   </main>
 
-  <!-- Rodapé -->
-  <footer
-    class="border-t border-gray-800 bg-[#0b0f14] p-6 text-center text-sm text-gray-400">
-    <p>© 2026 BasketHub - Todos os direitos reservados.</p>
+  <!-- RODAPÉ -->
+  <footer class="border-t border-[#252a32] bg-[#151a21] p-6">
+
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
+
+      <h2 class="text-xl font-bold text-[#e50920]">
+        BasketHub
+      </h2>
+
+      <p class="text-sm text-gray-500">
+        Basquetebol português
+      </p>
+
+    </div>
+
+    <p class="mt-6 text-center text-sm text-gray-500">
+      © 2026 BasketHub - Todos os direitos reservados.
+    </p>
+
   </footer>
+
 </body>
 
 </html>

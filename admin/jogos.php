@@ -65,9 +65,10 @@ $jogos = $db->query($sql)->fetchAll();
 
         <div class="mx-auto flex max-w-6xl items-center justify-between">
 
-            <h1 class="text-2xl font-bold text-[#e50920]">
+            <a href="../index.php"
+                class="text-2xl font-bold text-[#e50920] transition hover:text-red-400">
                 BasketHub
-            </h1>
+            </a>
 
             <a href="painel.php" class="text-sm text-gray-400 hover:text-white">
                 Voltar ao painel

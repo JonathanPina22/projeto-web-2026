@@ -1,9 +1,7 @@
 <?php
 
-// Verificar se o administrador tem sessão iniciada
 require __DIR__ . "/inc/so-admin.php";
 
-// Lista das estatísticas disponíveis
 $campos = [
     "jogos" => "Jogos",
     "jogosCincoInicial" => "Jogos no cinco inicial",
@@ -31,18 +29,19 @@ $campos = [
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="min-h-screen bg-[#0b0f14] text-white">
+<body class="min-h-screen bg-[#0b0f14] text-white antialiased">
 
     <!-- Cabeçalho -->
-    <header class="border-b border-[#252a32] bg-[#151a21] p-5">
+    <header class="border-b border-[#252a32] bg-[#151a21] p-4 sm:p-5">
 
         <div class="mx-auto flex max-w-4xl items-center justify-between">
 
-            <h1 class="text-2xl font-bold text-[#e50920]">
+            <a href="../index.php"
+                class="text-2xl font-bold text-[#e50920] transition hover:text-red-400">
                 BasketHub
-            </h1>
+            </a>
 
-            <a href="jogadores.php" class="text-sm text-gray-400 hover:text-white">
+            <a href="jogadores.php" class="text-sm text-gray-400 transition hover:text-white">
                 Voltar aos jogadores
             </a>
 
@@ -51,9 +50,9 @@ $campos = [
     </header>
 
     <!-- Formulário -->
-    <main class="mx-auto max-w-4xl p-6 sm:p-10">
+    <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
 
-        <h2 class="mb-2 text-3xl font-bold">
+        <h2 class="mb-2 text-3xl font-bold sm:text-4xl">
             Adicionar Jogador
         </h2>
 
@@ -65,7 +64,7 @@ $campos = [
             action="guardar-novo-jogador.php"
             method="POST"
             enctype="multipart/form-data"
-            class="rounded-xl border border-[#252a32] bg-[#151a21] p-6">
+            class="rounded-xl border border-[#252a32] bg-[#151a21] p-5 sm:p-8">
 
             <!-- Dados pessoais -->
             <h3 class="mb-5 text-xl font-semibold text-[#e50920]">
@@ -83,7 +82,7 @@ $campos = [
                     id="nome"
                     name="nome"
                     required
-                    class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white"
+                    class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white outline-none transition focus:border-[#e50920]"
                     placeholder="Nome do jogador">
 
             </div>
@@ -102,7 +101,7 @@ $campos = [
                         name="numero"
                         min="0"
                         required
-                        class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white">
+                        class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white outline-none transition focus:border-[#e50920]">
 
                 </div>
 
@@ -116,7 +115,7 @@ $campos = [
                         id="posicao"
                         name="posicao"
                         required
-                        class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white">
+                        class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white outline-none transition focus:border-[#e50920]">
 
                         <option value="">Selecionar posição</option>
                         <option value="Base">Base</option>
@@ -182,6 +181,13 @@ $campos = [
 
                     <p id="nome-imagem" class="mt-2 text-sm text-gray-400"></p>
 
+                    <button
+                        type="button"
+                        id="remover-imagem"
+                        class="mt-3 rounded-lg border border-[#252a32] px-4 py-2 text-sm text-gray-300 transition hover:border-red-600 hover:text-red-500">
+                        Remover imagem
+                    </button>
+
                 </div>
 
             </div>
@@ -213,7 +219,7 @@ $campos = [
                             step="any"
                             value="0"
                             required
-                            class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white">
+                            class="w-full rounded-lg border border-[#252a32] bg-[#0b0f14] p-3 text-white outline-none transition focus:border-[#e50920]">
 
                     </div>
 
@@ -226,7 +232,7 @@ $campos = [
 
                 <button
                     type="submit"
-                    class="rounded-lg bg-[#e50920] px-6 py-3 font-semibold text-white hover:bg-red-700">
+                    class="rounded-lg bg-[#e50920] px-6 py-3 font-semibold text-white transition hover:bg-red-700">
 
                     Adicionar jogador
 
@@ -234,7 +240,7 @@ $campos = [
 
                 <a
                     href="jogadores.php"
-                    class="rounded-lg border border-[#252a32] px-6 py-3 text-gray-300 hover:bg-[#252a32]">
+                    class="rounded-lg border border-[#252a32] px-6 py-3 text-gray-300 transition hover:bg-[#252a32]">
 
                     Cancelar
 
@@ -253,6 +259,7 @@ $campos = [
         const preVisualizacao = document.getElementById("pre-visualizacao");
         const imagemPreview = document.getElementById("imagem-preview");
         const nomeImagem = document.getElementById("nome-imagem");
+        const removerImagem = document.getElementById("remover-imagem");
 
         // Mostrar a imagem selecionada
         function mostrarImagem(ficheiro) {
@@ -284,6 +291,16 @@ $campos = [
         inputImagem.addEventListener("change", function() {
 
             mostrarImagem(this.files[0]);
+
+        });
+
+        // Remover a imagem selecionada
+        removerImagem.addEventListener("click", function() {
+
+            inputImagem.value = "";
+            imagemPreview.src = "";
+            nomeImagem.textContent = "";
+            preVisualizacao.classList.add("hidden");
 
         });
 

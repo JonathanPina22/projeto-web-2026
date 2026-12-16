@@ -19,6 +19,7 @@ $nome = trim($_POST["nome"] ?? "");
 $numero = $_POST["numero"] ?? "";
 $posicao = trim($_POST["posicao"] ?? "");
 $estatisticasRecebidas = $_POST["estatisticas"] ?? [];
+$removerImagem = isset($_POST["remover_imagem"]) && $_POST["remover_imagem"] === "1";
 
 // Posições permitidas
 $posicoes = [
@@ -88,9 +89,10 @@ if (!$jogadorAtual) {
     exit;
 }
 
-// Manter a fotografia atual
-$caminhoImagem = $jogadorAtual["imagem"];
+// Manter ou remover a fotografia atual
+$caminhoImagem = $removerImagem ? "" : $jogadorAtual["imagem"];
 $ficheiroGuardado = null;
+$imagemAntiga = null;
 
 // Verificar se foi enviada uma nova fotografia
 if (isset($_FILES["imagem"]) && $_FILES["imagem"]["error"] !== UPLOAD_ERR_NO_FILE) {
@@ -147,6 +149,11 @@ if (isset($_FILES["imagem"]) && $_FILES["imagem"]["error"] !== UPLOAD_ERR_NO_FIL
 
     $caminhoImagem = "imagens/jogadores/" . $nomeFicheiro;
     $ficheiroGuardado = $destino;
+}
+
+// Guardar o caminho da fotografia antiga para apagar depois da atualização
+if (!empty($jogadorAtual["imagem"]) && $caminhoImagem !== $jogadorAtual["imagem"]) {
+    $imagemAntiga = __DIR__ . "/../" . $jogadorAtual["imagem"];
 }
 
 try {
@@ -211,14 +218,9 @@ try {
     // Confirmar as alterações
     $db->commit();
 
-    // Apagar a fotografia antiga, se foi substituída
-    if ($ficheiroGuardado !== null && !empty($jogadorAtual["imagem"])) {
-
-        $imagemAntiga = __DIR__ . "/../" . $jogadorAtual["imagem"];
-
-        if (is_file($imagemAntiga)) {
-            unlink($imagemAntiga);
-        }
+    // Apagar a fotografia antiga, se foi removida ou substituída
+    if ($imagemAntiga !== null && is_file($imagemAntiga)) {
+        unlink($imagemAntiga);
     }
 
     // Voltar à lista de jogadores

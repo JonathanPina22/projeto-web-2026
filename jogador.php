@@ -48,31 +48,31 @@ if (!$jogador) {
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 
-<body class="bg-black text-white">
+<body class="min-h-screen bg-[#0b0f14] text-white antialiased">
 
   <!-- CABEÇALHO -->
-  <header class="bg-gray-900 p-4">
+  <header class="border-b border-[#252a32] bg-[#151a21] p-4">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 md:flex-row">
 
       <a href="index.php" class="flex items-center gap-2">
         <img src="logo web.png" alt="Logo BasketHub" class="h-10 w-10" />
-        <span class="text-2xl font-bold text-red-600">BasketHub</span>
+        <span class="text-2xl font-bold text-[#e50920]">BasketHub</span>
       </a>
 
       <nav class="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm sm:text-base">
-        <a href="index.php" class="hover:text-red-600">Início</a>
-        <a href="jogos.php" class="hover:text-red-600">Jogos</a>
-        <a href="classificacao.php" class="hover:text-red-600">Classificação</a>
-        <a href="equipa.php" class="text-red-600">Equipa</a>
+        <a href="index.php" class="transition hover:text-[#e50920]">Início</a>
+        <a href="jogos.php" class="transition hover:text-[#e50920]">Jogos</a>
+        <a href="classificacao.php" class="transition hover:text-[#e50920]">Classificação</a>
+        <a href="equipa.php" class="text-[#e50920]">Equipa</a>
       </nav>
 
     </div>
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
 
-    <section class="rounded-xl border border-gray-700 bg-gray-900 p-5 sm:p-8 md:p-10">
+    <section class="rounded-xl border border-[#252a32] bg-[#151a21] p-5 sm:p-8 md:p-10">
 
       <!-- INFORMAÇÃO DO JOGADOR -->
       <div class="mb-8 flex flex-col items-center gap-6 sm:flex-row sm:items-start">
@@ -80,17 +80,17 @@ if (!$jogador) {
         <img
           src="<?= htmlspecialchars($jogador['imagem']) ?>"
           alt="Fotografia de <?= htmlspecialchars($jogador['nome']) ?>"
-          class="h-64 w-64 rounded-lg bg-gray-800 object-contain" />
+          class="h-64 w-64 rounded-lg bg-white object-contain" />
 
         <div>
-          <p class="mb-3 font-bold text-red-600">ACADÉMICA EFAPEL</p>
+          <p class="mb-3 font-bold text-[#e50920]">ACADÉMICA EFAPEL</p>
 
           <h2 class="mb-2 text-3xl font-bold sm:text-4xl">
             <?= htmlspecialchars($jogador['nome']) ?>
           </h2>
 
-          <p class="mb-2 text-red-600">
-            Camisola n.º <?= htmlspecialchars((string)$jogador['numero']) ?>
+          <p class="mb-2 text-[#e50920]">
+            #<?= htmlspecialchars((string)$jogador['numero']) ?>
           </p>
 
           <p class="mb-4 text-gray-400">
@@ -126,9 +126,9 @@ if (!$jogador) {
         foreach ($estatisticas as $nome => $valor):
         ?>
 
-          <div class="rounded-lg border border-gray-700 bg-gray-900 p-5 text-center">
+          <div class="rounded-lg border border-[#252a32] bg-[#0b0f14] p-5 text-center transition hover:border-[#e50920]">
 
-            <p class="text-2xl font-bold text-red-600">
+            <p class="text-2xl font-bold text-[#e50920]">
               <?= htmlspecialchars((string)($valor ?? '-')) ?>
             </p>
 
@@ -146,8 +146,9 @@ if (!$jogador) {
 
   </main>
 
-  <footer class="border-t border-gray-700 bg-gray-900 p-6">
-    <h2 class="text-center text-xl font-bold text-red-600">BasketHub</h2>
+  <!-- RODAPÉ -->
+  <footer class="border-t border-[#252a32] bg-[#151a21] p-6">
+    <h2 class="text-center text-xl font-bold text-[#e50920]">BasketHub</h2>
     <p class="mt-6 text-center text-sm text-gray-500">2026 BasketHub</p>
   </footer>
 
