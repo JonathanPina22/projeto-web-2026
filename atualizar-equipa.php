@@ -1,6 +1,9 @@
 
 <?php
 
+// Ligar à base de dados
+require __DIR__ . '/db/ligacao.php';
+
 // Página da Académica Efapel na FPB
 $url = "https://www.fpb.pt/equipa/equipa_63109/";
 
@@ -8,14 +11,15 @@ $url = "https://www.fpb.pt/equipa/equipa_63109/";
 $opcoes = [
     "http" => [
         "method" => "GET",
-        "header" => "User-Agent: BasketHub/1.0\r\n"
+        "header" => "User-Agent: BasketHub/1.0\r\n",
+        "timeout" => 20
     ]
 ];
 
 $contexto = stream_context_create($opcoes);
 
 // Obter o conteúdo da página
-$html = file_get_contents($url, false, $contexto);
+$html = @file_get_contents($url, false, $contexto);
 
 if ($html === false) {
     die("Erro: Não foi possível obter os dados da FPB.");
@@ -34,8 +38,15 @@ $xpath = new DOMXPath($documento);
 // Procurar as linhas dos jogadores
 $linhas = $xpath->query("//tr[contains(@class, 'player-row')]");
 
+// Verificar se foram encontradas linhas
+if ($linhas->length === 0) {
+    die("Erro: Não foram encontradas estatísticas na página da FPB.");
+}
+
 // Função para converter os valores em números
-function converterNumero($valor) {
+function converterNumero($valor)
+{
+
     $valor = str_replace(",", ".", trim($valor));
 
     if (is_numeric($valor)) {
@@ -45,22 +56,35 @@ function converterNumero($valor) {
     return $valor;
 }
 
-
-function normalizarNome($nome) {
+// Função para normalizar os nomes
+function normalizarNome($nome)
+{
 
     // Substituir os caracteres portugueses sem acentos
     $acentos = [
-        "á" => "a", "à" => "a", "â" => "a", "ã" => "a",
-        "é" => "e", "ê" => "e",
+        "á" => "a",
+        "à" => "a",
+        "â" => "a",
+        "ã" => "a",
+        "é" => "e",
+        "ê" => "e",
         "í" => "i",
-        "ó" => "o", "ô" => "o", "õ" => "o",
+        "ó" => "o",
+        "ô" => "o",
+        "õ" => "o",
         "ú" => "u",
         "ç" => "c",
 
-        "Á" => "A", "À" => "A", "Â" => "A", "Ã" => "A",
-        "É" => "E", "Ê" => "E",
+        "Á" => "A",
+        "À" => "A",
+        "Â" => "A",
+        "Ã" => "A",
+        "É" => "E",
+        "Ê" => "E",
         "Í" => "I",
-        "Ó" => "O", "Ô" => "O", "Õ" => "O",
+        "Ó" => "O",
+        "Ô" => "O",
+        "Õ" => "O",
         "Ú" => "U",
         "Ç" => "C"
     ];
@@ -249,87 +273,173 @@ foreach ($linhas as $linha) {
 }
 
 // --------------------------------------------------
-// JUNTAR OS DADOS DO PLANTEL E AS ESTATÍSTICAS
+// ATUALIZAR AS ESTATÍSTICAS NA BASE DE DADOS
 // --------------------------------------------------
 
-$jogadores = [];
+// Obter os jogadores que já existem na base de dados
+$listaJogadores = $db->query(
+    "SELECT id, nome FROM jogadores"
+)->fetchAll(PDO::FETCH_ASSOC);
 
-// Percorrer os jogadores do nosso plantel
-foreach ($plantel as $jogador) {
+// Organizar os jogadores pelo nome normalizado
+$idsJogadores = [];
 
-    // Procurar as estatísticas correspondentes ao jogador
+foreach ($listaJogadores as $jogador) {
+
     $chave = normalizarNome($jogador["nome"]);
 
-    // Verificar se o jogador tem estatísticas na FPB
-    if (isset($estatisticasFPB[$chave])) {
-        $estatisticas = $estatisticasFPB[$chave];
-    } else {
+    $idsJogadores[$chave] = $jogador["id"];
+}
 
-        // Se não existirem estatísticas, apresentar valores vazios
-        $estatisticas = [
-            "jogos" => null,
-            "jogosCincoInicial" => null,
-            "minutos" => null,
-            "pontos" => null,
-            "lancamentos2Convertidos" => null,
-            "lancamentos2Tentados" => null,
-            "percentagem2" => null,
-            "lancamentos3Convertidos" => null,
-            "lancamentos3Tentados" => null,
-            "percentagem3" => null,
-            "lancesLivresConvertidos" => null,
-            "lancesLivresTentados" => null,
-            "percentagemLancesLivres" => null,
-            "ressaltosOfensivos" => null,
-            "ressaltosDefensivos" => null,
-            "ressaltos" => null,
-            "assistencias" => null,
-            "roubosBola" => null,
-            "perdasBola" => null,
-            "desarmesLancamento" => null,
-            "faltasCometidas" => null,
-            "faltasSofridas" => null,
-            "maisMenos" => null,
-            "valorizacao" => null
+// Preparar a atualização das estatísticas
+$sql = "INSERT INTO estatisticas (
+            jogador_id,
+            jogos,
+            jogosCincoInicial,
+            minutos,
+            pontos,
+            lancamentos2Convertidos,
+            lancamentos2Tentados,
+            percentagem2,
+            lancamentos3Convertidos,
+            lancamentos3Tentados,
+            percentagem3,
+            lancesLivresConvertidos,
+            lancesLivresTentados,
+            percentagemLancesLivres,
+            ressaltosOfensivos,
+            ressaltosDefensivos,
+            ressaltos,
+            assistencias,
+            roubosBola,
+            perdasBola,
+            desarmesLancamento,
+            faltasCometidas,
+            faltasSofridas,
+            maisMenos,
+            valorizacao
+        ) VALUES (
+            :jogador_id,
+            :jogos,
+            :jogosCincoInicial,
+            :minutos,
+            :pontos,
+            :lancamentos2Convertidos,
+            :lancamentos2Tentados,
+            :percentagem2,
+            :lancamentos3Convertidos,
+            :lancamentos3Tentados,
+            :percentagem3,
+            :lancesLivresConvertidos,
+            :lancesLivresTentados,
+            :percentagemLancesLivres,
+            :ressaltosOfensivos,
+            :ressaltosDefensivos,
+            :ressaltos,
+            :assistencias,
+            :roubosBola,
+            :perdasBola,
+            :desarmesLancamento,
+            :faltasCometidas,
+            :faltasSofridas,
+            :maisMenos,
+            :valorizacao
+        )
+        ON CONFLICT(jogador_id) DO UPDATE SET
+            jogos = excluded.jogos,
+            jogosCincoInicial = excluded.jogosCincoInicial,
+            minutos = excluded.minutos,
+            pontos = excluded.pontos,
+            lancamentos2Convertidos = excluded.lancamentos2Convertidos,
+            lancamentos2Tentados = excluded.lancamentos2Tentados,
+            percentagem2 = excluded.percentagem2,
+            lancamentos3Convertidos = excluded.lancamentos3Convertidos,
+            lancamentos3Tentados = excluded.lancamentos3Tentados,
+            percentagem3 = excluded.percentagem3,
+            lancesLivresConvertidos = excluded.lancesLivresConvertidos,
+            lancesLivresTentados = excluded.lancesLivresTentados,
+            percentagemLancesLivres = excluded.percentagemLancesLivres,
+            ressaltosOfensivos = excluded.ressaltosOfensivos,
+            ressaltosDefensivos = excluded.ressaltosDefensivos,
+            ressaltos = excluded.ressaltos,
+            assistencias = excluded.assistencias,
+            roubosBola = excluded.roubosBola,
+            perdasBola = excluded.perdasBola,
+            desarmesLancamento = excluded.desarmesLancamento,
+            faltasCometidas = excluded.faltasCometidas,
+            faltasSofridas = excluded.faltasSofridas,
+            maisMenos = excluded.maisMenos,
+            valorizacao = excluded.valorizacao";
+
+$stmt = $db->prepare($sql);
+
+// Contadores
+$atualizados = 0;
+$semEstatisticas = 0;
+$naoEncontrados = 0;
+
+try {
+
+    $db->beginTransaction();
+
+    // Percorrer os jogadores do plantel
+    foreach ($plantel as $jogador) {
+
+        // Normalizar o nome do jogador
+        $chave = normalizarNome($jogador["nome"]);
+
+        // Verificar se o jogador existe na base de dados
+        if (!isset($idsJogadores[$chave])) {
+            $naoEncontrados++;
+            continue;
+        }
+
+        // Verificar se existem estatísticas na FPB
+        if (!isset($estatisticasFPB[$chave])) {
+            $semEstatisticas++;
+            continue;
+        }
+
+        // Obter as estatísticas do jogador
+        $estatisticas = $estatisticasFPB[$chave];
+
+        // Preparar os valores para a base de dados
+        $valores = [
+            'jogador_id' => $idsJogadores[$chave]
         ];
+
+        foreach ($estatisticas as $campo => $valor) {
+            $valores[$campo] = $valor;
+        }
+
+        // Inserir ou atualizar as estatísticas
+        $stmt->execute($valores);
+
+        $atualizados++;
     }
 
-    // Juntar os dados pessoais e as estatísticas
-    $jogadores[] = [
-        "nome" => $jogador["nome"],
-        "numero" => $jogador["numero"],
-        "posicao" => $jogador["posicao"],
-        "imagem" => $jogador["imagem"],
-        "estatisticas" => $estatisticas
-    ];
+    $db->commit();
+} catch (Exception $e) {
+
+    if ($db->inTransaction()) {
+        $db->rollBack();
+    }
+
+    die("Erro ao atualizar as estatísticas: " .
+        htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8'));
 }
 
 // --------------------------------------------------
-// ORGANIZAR OS DADOS DA EQUIPA
+// MOSTRAR O RESULTADO
 // --------------------------------------------------
 
-$dados = [
-    "equipa" => "Académica Efapel",
-    "epoca" => "2026/2027",
-    "ultimaAtualizacao" => date("Y-m-d H:i:s"),
-    "jogadores" => $jogadores
-];
+echo "<h2>BasketHub: Estatísticas atualizadas!</h2>";
 
-// Converter os dados para JSON
-$json = json_encode(
-    $dados,
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-);
+echo "Jogadores no plantel: " . count($plantel);
+echo "<br>Jogadores atualizados: " . $atualizados;
+echo "<br>Jogadores sem estatísticas na FPB: " . $semEstatisticas;
+echo "<br>Jogadores não encontrados na base de dados: " . $naoEncontrados;
 
-// Guardar o JSON
-if ($json === false || file_put_contents("dados-equipa.json", $json) === false) {
-    die("Erro ao guardar dados-equipa.json.");
-}
-
-// Mostrar o resultado
-echo "BasketHub: Estatísticas atualizadas!<br>";
-echo "Jogadores no plantel: " . count($jogadores) . "<br>";
-echo "Jogadores com estatísticas na FPB: " . count($estatisticasFPB) . "<br>";
-echo "Ficheiro dados-equipa.json atualizado com sucesso!";
+echo "<br><br>As estatísticas foram guardadas na base de dados SQLite!";
 
 ?>
