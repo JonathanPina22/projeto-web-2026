@@ -130,10 +130,6 @@ $jogosFuturos = $db->query($sqlFuturos)->fetchAll();
       <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
-          <p class="mb-1 text-sm font-semibold uppercase tracking-wider text-[#e50920]">
-            Acompanha a equipa
-          </p>
-
           <h2 class="text-2xl font-bold sm:text-3xl">
             Jogos em destaque
           </h2>
@@ -255,10 +251,6 @@ $jogosFuturos = $db->query($sqlFuturos)->fetchAll();
       <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
-          <p class="mb-1 text-sm font-semibold uppercase tracking-wider text-[#e50920]">
-            Atualidade
-          </p>
-
           <h2 class="text-2xl font-bold sm:text-3xl">
             Últimas notícias
           </h2>
@@ -341,10 +333,6 @@ $jogosFuturos = $db->query($sqlFuturos)->fetchAll();
     <section class="mb-12 mt-14">
 
       <div class="mb-6">
-
-        <p class="mb-1 text-sm font-semibold uppercase tracking-wider text-[#e50920]">
-          Conhece os protagonistas
-        </p>
 
         <h2 class="text-2xl font-bold sm:text-3xl">
           Jogador em destaque
