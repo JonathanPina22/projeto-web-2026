@@ -1,0 +1,58 @@
+<?php
+ini_set("display_errors", 1);
+ini_set("display_startup_errors", 1);
+error_reporting(E_ALL);
+// Verificar se o administrador tem sessão iniciada
+require __DIR__ . "/inc/so-admin.php";
+
+// Ligar à base de dados
+require __DIR__ . "/../db/ligacao.php";
+
+// Verificar se o formulário foi enviado
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: noticias.php");
+    exit;
+}
+
+// Receber os dados do formulário
+$titulo = trim($_POST["titulo"] ?? "");
+$categoria = trim($_POST["categoria"] ?? "");
+$resumo = trim($_POST["resumo"] ?? "");
+$destaque = isset($_POST["destaque"]) ? 1 : 0;
+
+// Verificar se os campos obrigatórios estão preenchidos
+if ($titulo === "" || $categoria === "" || $resumo === "") {
+    header("Location: nova-noticia.php?erro=1");
+    exit;
+}
+
+// Obter a data atual da publicação
+$data = date("Y-m-d");
+
+// Inserir a notícia na base de dados
+$sql = "
+    INSERT INTO noticias (categoria, titulo, resumo, data_publicacao, destaque)
+    VALUES (:categoria, :titulo, :resumo, :data, :destaque)
+";
+
+$stmt = $db->prepare($sql);
+
+try {
+
+    $stmt->execute([
+        ":categoria" => $categoria,
+        ":titulo" => $titulo,
+        ":resumo" => $resumo,
+        ":data" => $data,
+        ":destaque" => $destaque
+    ]);
+
+    // Voltar à lista de notícias
+    header("Location: noticias.php?adicionado=1");
+    exit;
+} catch (PDOException $e) {
+
+    // Caso o título já exista
+    header("Location: nova-noticia.php?erro=1");
+    exit;
+}

@@ -85,9 +85,9 @@ if (!$jogador) {
         <div>
           <p class="mb-3 font-bold text-[#e50920]">ACADÉMICA EFAPEL</p>
 
-          <h2 class="mb-2 text-3xl font-bold sm:text-4xl">
+          <p class="mb-2 text-3xl font-bold sm:text-4xl">
             <?= htmlspecialchars($jogador['nome']) ?>
-          </h2>
+          </p>
 
           <p class="mb-2 text-[#e50920]">
             #<?= htmlspecialchars((string)$jogador['numero']) ?>
@@ -105,7 +105,7 @@ if (!$jogador) {
       </div>
 
       <!-- ESTATÍSTICAS -->
-      <h3 class="mb-6 text-2xl font-bold">Estatísticas da época</h3>
+      <h1 class="mb-6 text-2xl font-bold">Estatísticas da época</h1>
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
 

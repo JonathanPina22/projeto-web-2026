@@ -132,6 +132,34 @@ require __DIR__ . "/inc/so-admin.php";
 
                 </article>
 
+                <!-- GESTÃO DE NOTÍCIAS -->
+                <article class="group rounded-xl border border-[#252a32] bg-[#151a21] p-6 transition hover:-translate-y-1 hover:border-[#e50920] sm:p-8">
+
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-[#e50920]/10">
+                        <span class="text-2xl font-bold text-[#e50920]">
+                            N
+                        </span>
+                    </div>
+
+                    <h3 class="mb-3 text-xl font-bold">
+                        Gestão de Notícias
+                    </h3>
+
+                    <p class="mb-7 text-sm leading-relaxed text-gray-400">
+                        Consulta, adiciona, edita e elimina as notícias do BasketHub.
+                    </p>
+
+                    <a
+                        href="noticias.php"
+                        class="inline-flex items-center gap-2 rounded-lg bg-[#e50920] px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700">
+
+                        Gerir notícias
+                        <span aria-hidden="true">→</span>
+
+                    </a>
+
+                </article>
+
             </div>
 
         </section>
